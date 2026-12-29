@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>World Clock</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #303030;
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.25s, color 0.25s;
+}
+
+body.dark {
+  background: #090909;
+  color: #ffffff;
+  color-scheme: dark;
+}
+
+/* Compact controls */
+
+header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 3%;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.timezone-label {
+  font-weight: 600;
+}
+
+select {
+  width: 185px;
+  max-width: 45vw;
+  padding: 8px 10px;
+  border: 1px solid #aaa;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+body.dark select {
+  background: #242424;
+  color: #ffffff;
+  border-color: #666;
+}
+
+/* Theme toggle */
+
+.theme-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle {
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #aaa;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.25s;
+}
+
+.toggle::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 3px;
+  left: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.25s;
+}
+
+body.dark .toggle {
+  background: #cb2f52;
+}
+
+body.dark .toggle::before {
+  transform: translateX(20px);
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #538cfa;
+  outline-offset: 3px;
+}
+
+/* Clock display */
+
+.clock-container {
+  width: 100%;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.clock {
+  font-size: clamp(36px, 13vw, 220px);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+/* Date */
+
+.date {
+  font-size: clamp(16px, 2.5vw, 24px);
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+/* Time zone name */
+
+.zone-name {
+  font-size: 13px;
+  opacity: 0.65;
+  margin-top: 10px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 8px;
+  }
+
+  select {
+    width: 145px;
+    font-size: 12px;
+    padding: 7px;
+  }
+
+  .clock-container {
+    padding: 20px 5px;
+  }
+
+  .clock {
+    font-size: 12vw;
+  }
+
+  .date {
+    font-size: 16px;
+  }
+
+  .zone-name {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <label class="timezone-label" for="timezone">
+    🌍 Time zone
+  </label>
+
+  <select id="timezone" aria-label="Select time zone">
+  </select>
+
+  <div class="theme-control">
+    <span id="themeLabel">☀️ Light</span>
+
+    <button
+     
